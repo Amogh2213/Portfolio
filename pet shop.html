@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paws & Whiskers | Modern Pet Shop</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    /* Reset & Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #2d3436;
+      line-height: 1.6;
+      background-color: #ffffff;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* Color Variables */
+    :root {
+      --primary: #ff6b6b;
+      --primary-dark: #ee5253;
+      --secondary: #4ecdc4;
+      --dark: #2d3436;
+      --light: #f8f9fa;
+      --gray: #636e72;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 5%;
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: var(--dark);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 0.7rem 1.5rem;
+      border-radius: 30px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      display: inline-block;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--dark);
+      padding: 0.7rem 1.5rem;
+      border-radius: 30px;
+      font-weight: 600;
+      border: 2px solid var(--dark);
+      transition: all 0.3s;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover {
+      background: var(--dark);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.5rem 1.2rem;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .full-width {
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4rem 5%;
+      gap: 2rem;
+      background: linear-gradient(135deg, #fff5f5 0%, #f0fdfa 100%);
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-content h1 {
+      font-size: 3.2rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: var(--gray);
+      margin-bottom: 2rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .hero-image {
+      flex: 1;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Layout & Cards */
+    .container {
+      padding: 5rem 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .bg-light {
+      background-color: var(--light);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 3rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    .badge {
+      background: #e0f7fa;
+      color: #00838f;
+      padding: 0.2rem 0.8rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .card-body h3 {
+      margin: 0.5rem 0;
+      font-size: 1.4rem;
+    }
+
+    .card-body p {
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+
+    .price {
+      font-size: 1.3rem !important;
+      font-weight: 700;
+      color: var(--primary) !important;
+      margin-top: 0.5rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: #ffffff;
+      text-align: center;
+      padding: 3rem 5%;
+    }
+
+    footer h3 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    footer p {
+      color: #b2bec3;
+      font-size: 0.9rem;
+    }
+
+    .copyright {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-content h1 {
+        font-size: 2.4rem;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-image img {
+        height: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="logo">🐾 Pet Shop</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#pets">Adopt</a></li>
+        <li><a href="#shop">Supplies</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+    <a href="#shop" class="btn-primary">Shop Now</a>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Find Your New Best Friend</h1>
+      <p>Healthy pets, premium organic food, and cozy accessories all in one place.</p>
+      <div class="hero-buttons">
+        <a href="#pets" class="btn-primary">Meet Our Pets</a>
+        <a href="#shop" class="btn-secondary">Browse Supplies</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Happy dogs running">
+    </div>
+  </section>
+
+  <!-- Pets Section -->
+  <section id="pets" class="container">
+    <h2 class="section-title">Available for Adoption</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1614339548353-d8e9e871ad43?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Golden Retriever">
+        <div class="card-body">
+          <span class="badge">Dog</span>
+          <h3>Charlie</h3>
+          <p>2 years old • Friendly, energetic, and loves playing fetch.</p>
+          <a href="#pets" class="btn-outline">Adopt Charlie</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1626170733247-dfc57b1186df?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Tabby Cat">
+        <div class="card-body">
+          <span class="badge">Cat</span>
+          <h3>Luna</h3>
+          <p>1 year old • Calm, affectionate, and enjoys sunny naps.</p>
+          <a href="#pets" class="btn-outline">Adopt Luna</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1589578230792-919e176e2243?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="White Rabbit">
+        <div class="card-body">
+          <span class="badge">Rabbit</span>
+          <h3>Snowball</h3>
+          <p>8 months old • Gentle, curious, and great with kids.</p>
+          <a href="#pets" class="btn-outline">Adopt Snowball</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Supplies Section -->
+  <section id="shop" class="bg-light">
+    <div class="container">
+      <h2 class="section-title">Essential Pet Supplies</h2>
+      <div class="grid">
+        <div class="card product-card">
+          <img src="https://media.istockphoto.com/id/1590137868/photo/a-shiny-bowl-full-of-dog-food-chips-in-it-placed-on-a-cemented-floor.webp?a=1&b=1&s=612x612&w=0&k=20&c=K6kmzYzIv6DiHc9v4J8YKzvmrJp3qxsp5w_Die5H1uw=" alt="Dog Food">
+          <div class="card-body">
+            <h3>Dog Food</h3>
+            <p class="price">₹1,499</p>
+            <button class="btn-primary full-width">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="card product-card">
+          <img src="https://images.unsplash.com/photo-1596854331442-3cf47265cefb?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Cat Tree">
+          <div class="card-body">
+            <h3>Cat Food</h3>
+            <p class="price">₹2,199</p>
+            <button class="btn-primary full-width">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="card product-card">
+          <img src="https://plus.unsplash.com/premium_photo-1708724049042-b63eb35f16dd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Pet Bed">
+          <div class="card-body">
+            <h3>Orthopedic Pet Bed</h3>
+            <p class="price">₹5,699</p>
+            <button class="btn-primary full-width">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="about">
+    <div class="footer-content">
+      <h3>🐾 Pet Shop</h3>
+      
+      <p class="copyright">&copy;  Created by Student at Codingal.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
